@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060912;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+  }
+}
+
+/* Glassmorphic KRONOS surfaces */
+.kronos-glass {
+  background: rgba(11, 17, 32, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.kronos-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+    linear-gradient(rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}
+
+/* GPU-friendly CSS animations for KronosStage */
+@keyframes kronos-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kronos-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kronos-pulse-core {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes kronos-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-kronos-spin {
+  animation: kronos-spin-slow 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-kronos-spin-rev {
+  animation: kronos-spin-reverse 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-kronos-pulse {
+  animation: kronos-pulse-core 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.kronos-paused,
+.kronos-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Markdown prose styling inside ChatWindow */
+.kronos-markdown {
+  line-height: 1.65;
+  word-break: break-word;
+}
+.kronos-markdown p {
+  margin-bottom: 0.75rem;
+}
+.kronos-markdown p:last-child {
+  margin-bottom: 0;
+}
+.kronos-markdown ul,
+.kronos-markdown ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+.kronos-markdown ul {
+  list-style-type: disc;
+}
+.kronos-markdown ol {
+  list-style-type: decimal;
+}
+.kronos-markdown li {
+  margin-bottom: 0.25rem;
+}
+.kronos-markdown h1,
+.kronos-markdown h2,
+.kronos-markdown h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: #f8fafc;
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+.kronos-markdown h1 {
+  font-size: 1.15rem;
+}
+.kronos-markdown h2 {
+  font-size: 1.05rem;
+}
+.kronos-markdown h3 {
+  font-size: 0.95rem;
+}
+.kronos-markdown a {
+  color: #22d3ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kronos-markdown blockquote {
+  border-left: 3px solid #22d3ee;
+  padding-left: 0.75rem;
+  color: #94a3b8;
+  margin: 0.75rem 0;
+}
+.kronos-markdown :not(pre) > code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: rgba(34, 211, 238, 0.12);
+  color: #67e8f9;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+.kronos-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.kronos-markdown th,
+.kronos-markdown td {
+  border: 1px solid #1e293b;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.kronos-markdown th {
+  background: rgba(15, 23, 42, 0.9);
+  color: #22d3ee;
+}
+
+/* PrismJS Dark Neon Theme */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #64748b;
+}
+.token.punctuation {
+  color: #94a3b8;
+}
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #f472b6;
+}
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #34d399;
+}
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #38bdf8;
+}
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #22d3ee;
+}
+.token.function,
+.token.class-name {
+  color: #fbbf24;
+}
+.token.regex,
+.token.important,
+.token.variable {
+  color: #c084fc;
+}
